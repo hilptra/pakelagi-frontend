@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ArrowRight, MapPin } from "lucide-react";
+import { Heart, ArrowRight, Shirt } from "lucide-react";
 import { formatRupiah } from "@/lib/utils";
 import type { ProductListItem } from "@/types";
 
@@ -29,7 +29,26 @@ export function HeroProductCarousel({
   }, [goToNext, intervalMs, products.length]);
 
   if (!products || products.length === 0) {
-    return null;
+    return (
+      <div className="relative w-full max-w-sm rounded-2xl border border-brand-border bg-surface shadow-xl p-8 flex flex-col items-center justify-center text-center gap-4 aspect-square">
+        <div className="w-16 h-16 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+          <Shirt className="w-8 h-8" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <span className="text-base font-bold text-foreground">Koleksi PakeLagi</span>
+          <p className="text-xs text-brand-muted max-w-xs leading-relaxed">
+            Pilihan pakaian preloved terkurasi dengan kondisi terbaik. Temukan gaya favoritmu di katalog kami.
+          </p>
+        </div>
+        <Link
+          href="/products"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-brand-primary hover:underline mt-1"
+        >
+          <span>Jelajahi Katalog</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    );
   }
 
   const activeProduct = products[activeIndex];

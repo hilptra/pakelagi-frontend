@@ -22,10 +22,13 @@ interface SettingsContextValue {
 
 const SettingsContext = createContext<SettingsContextValue | undefined>(undefined);
 
+const DEFAULT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6289501085225";
+const DEFAULT_WHATSAPP_URL = `https://wa.me/${DEFAULT_WHATSAPP_NUMBER}`;
+
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [setting, setSetting] = useState<WhatsAppSetting>({
-    whatsapp_number: null,
-    whatsapp_url: null,
+    whatsapp_number: DEFAULT_WHATSAPP_NUMBER,
+    whatsapp_url: DEFAULT_WHATSAPP_URL,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -33,7 +36,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const fetchSettings = useCallback(async () => {
     try {
       const data = await getPublicWhatsAppSetting();
-      setSetting(data);
+      if (data && data.whatsapp_number) {
+        setSetting(data);
+      }
       setError(false);
     } catch {
       setError(true);
@@ -43,8 +48,28 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    fetchSettings();
-  }, [fetchSettings]);
+    let active = true;
+    getPublicWhatsAppSetting()
+      .then((data) => {
+        if (!active) return;
+        if (data && data.whatsapp_number) {
+          setSetting(data);
+        }
+        setError(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError(true);
+      })
+      .finally(() => {
+        if (!active) return;
+        setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const getCustomWhatsAppUrl = useCallback(
     (messageText?: string, overrideNumber?: string | null): string | null => {

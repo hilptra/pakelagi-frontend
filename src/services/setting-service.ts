@@ -10,6 +10,7 @@ export async function getPublicWhatsAppSetting(): Promise<WhatsAppSetting> {
       Accept: "application/json",
     },
     cache: "no-store",
+    signal: AbortSignal.timeout(4000),
   });
 
   if (!res.ok) {

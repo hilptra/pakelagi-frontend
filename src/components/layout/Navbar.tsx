@@ -32,6 +32,10 @@ export function Navbar() {
       .catch((err) => console.error("Error loading categories:", err));
   }, []);
 
+  const { getCustomWhatsAppUrl, loading } = useSettings();
+  const desktopWaUrl = getCustomWhatsAppUrl("Halo PakeLagi, saya ingin bertanya tentang produk preloved.");
+  const mobileWaUrl = getCustomWhatsAppUrl("Halo PakeLagi, saya ingin bertanya seputar produk.");
+
   // Hide customer navbar on admin routes and login page
   if (pathname.startsWith("/admin") || pathname === "/login") {
     return null;
@@ -53,10 +57,6 @@ export function Navbar() {
     { href: "/events", label: "Acara" },
     { href: "/about", label: "Tentang" },
   ];
-
-  const { getCustomWhatsAppUrl, loading } = useSettings();
-  const desktopWaUrl = getCustomWhatsAppUrl("Halo PakeLagi, saya ingin bertanya tentang produk preloved.");
-  const mobileWaUrl = getCustomWhatsAppUrl("Halo PakeLagi, saya ingin bertanya seputar produk.");
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-brand-border bg-background/90 backdrop-blur-md transition-colors">
