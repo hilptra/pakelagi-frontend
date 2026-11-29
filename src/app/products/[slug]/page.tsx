@@ -7,7 +7,7 @@ import { ProductGallery } from "@/components/product/ProductGallery";
 import { WhatsAppButton } from "@/components/product/WhatsAppButton";
 import { ProductMeasurements } from "@/components/product/ProductMeasurements";
 import { ProductCard } from "@/components/product/ProductCard";
-import { ChevronRight, ArrowLeft, Tag, MapPin, Truck } from "lucide-react";
+import { ChevronRight, ArrowLeft, Tag, Truck } from "lucide-react";
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -91,27 +91,41 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </p>
           </div>
 
-          {/* Badges Row */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="bg-background text-foreground text-xs font-semibold px-3.5 py-1.5 rounded-full border border-brand-border">
-              {getConditionLabel(product.condition)}
-            </span>
-            <span className="bg-brand-primary text-white text-xs font-bold px-3 py-1.5 rounded-full">
-              {product.size_label}
-            </span>
-            <span className={`text-[11px] font-semibold px-3 py-1 rounded-full border ${statusInfo.color}`}>
-              {statusInfo.label}
-            </span>
-          </div>
-
-          {/* Tags row */}
-          <div className="flex items-center gap-3 text-xs text-brand-muted">
-            <span className="font-semibold text-foreground capitalize">{product.category.name}</span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Jakarta</span>
-            </span>
+          {/* Product Details List */}
+          <div className="rounded-xl border border-brand-border bg-surface divide-y divide-brand-border text-xs sm:text-sm">
+            <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+              <span className="text-brand-muted font-medium">Merek</span>
+              <span className="font-semibold text-foreground text-right">
+                {product.brand || "-"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+              <span className="text-brand-muted font-medium">Kondisi</span>
+              <span className="font-semibold text-foreground text-right">
+                {getConditionLabel(product.condition)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+              <span className="text-brand-muted font-medium">Ukuran</span>
+              <span className="inline-flex items-center justify-center bg-brand-primary text-white text-xs font-bold px-2.5 py-0.5 rounded-full">
+                {product.size_label}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+              <span className="text-brand-muted font-medium">Status</span>
+              <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusInfo.color}`}>
+                {statusInfo.label}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+              <span className="text-brand-muted font-medium">Kategori</span>
+              <Link
+                href={`/products?category=${product.category.slug}`}
+                className="font-semibold text-brand-primary hover:underline capitalize text-right"
+              >
+                {product.category.name}
+              </Link>
+            </div>
           </div>
 
           {/* Condition Notes */}
