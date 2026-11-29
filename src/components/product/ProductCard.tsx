@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductListItem } from "@/types";
-import { formatRupiah, getConditionLabel } from "@/lib/utils";
-import { Heart, ArrowRight } from "lucide-react";
+import { formatRupiah, getShortConditionLabel } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
 
 interface ProductCardProps {
   product: ProductListItem;
@@ -37,15 +37,6 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </div>
         )}
 
-        {/* Top Right Heart Action Icon */}
-        <div className="absolute top-3 right-3 z-10">
-          <div className="w-8 h-8 rounded-full bg-surface/90 backdrop-blur-xs flex items-center justify-center text-foreground hover:text-brand-primary
-          
-          transition-colors shadow-2xs">
-            <Heart className="w-4 h-4" />
-          </div>
-        </div>
-
         {/* Status Overlay Badges */}
         {isSold && (
           <div className="absolute top-3 left-3 bg-foreground text-background text-[11px] font-semibold px-3 py-1 rounded-full shadow-xs">
@@ -55,39 +46,35 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       </div>
 
       {/* Product Details Content */}
-      <div className="p-4 flex flex-col flex-1 gap-2.5">
-        
+      <div className="p-3 sm:p-4 flex flex-col flex-1 gap-1.5 sm:gap-2">
         {/* Title */}
-        <h3 className="text-sm font-semibold text-foreground line-clamp-1 group-hover:text-brand-primary transition-colors">
+        <h3 className="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 group-hover:text-brand-primary transition-colors">
           {product.name}
         </h3>
 
         {/* Price */}
-        <p className="text-base font-bold text-foreground">
+        <p className="text-sm sm:text-base font-bold text-foreground">
           {formatRupiah(product.price)}
         </p>
 
-        {/* Badges Row */}
-        <div className="flex items-center gap-2 pt-1 flex-wrap">
-          {/* Condition Badge */}
-          <span className="inline-flex items-center gap-1 bg-background text-foreground text-[11px] font-medium px-2.5 py-1 rounded-full border border-brand-border">
-            <span>{getConditionLabel(product.condition)}</span>
+        {/* Badges Row: Condition & Size on one clean horizontal row */}
+        <div className="flex items-center justify-between gap-1.5 pt-0.5">
+          <span className="inline-flex items-center bg-background text-foreground text-[10px] sm:text-[11px] font-medium px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-brand-border whitespace-nowrap truncate">
+            {getShortConditionLabel(product.condition)}
           </span>
 
-          {/* Size Badge */}
-          <span className="inline-flex items-center justify-center bg-brand-primary text-white text-[11px] font-semibold px-2.5 py-1 rounded-full min-w-6">
+          <span className="inline-flex items-center justify-center bg-brand-primary text-white text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap shrink-0 min-w-6">
             {product.size_label}
           </span>
         </div>
 
         {/* Footer Category + Arrow */}
-        <div className="mt-auto pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-muted">
-          <span className="capitalize font-medium text-[11px]">
+        <div className="mt-auto pt-2.5 sm:pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-muted">
+          <span className="capitalize font-medium text-[11px] truncate">
             {product.category?.name || "Pakaian"}
           </span>
-          <ArrowRight className="w-3.5 h-3.5 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
         </div>
-
       </div>
     </Link>
   );

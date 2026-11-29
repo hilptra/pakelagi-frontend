@@ -66,8 +66,8 @@ export default async function HomePage() {
 
               {/* Main Headline from Sheet */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.15]">
-                Pakaian preloved, <br className="hidden sm:inline" />
-                <span className="text-brand-primary">cerita baru.</span>
+                Curated goods used by 
+                <span className="text-brand-primary"> Pretty people only.</span>
               </h1>
 
               {/* Description from Sheet */}

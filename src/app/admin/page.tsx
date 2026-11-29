@@ -71,81 +71,81 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-surface border border-brand-border rounded-xl p-4 sm:p-5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-muted uppercase tracking-wider">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-surface border border-brand-border rounded-xl p-3.5 sm:p-5 shadow-sm space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-semibold text-brand-muted uppercase tracking-wider leading-tight">
               Total Produk
             </span>
-            <div className="p-2 bg-brand-accent/30 rounded-lg text-brand-primary">
-              <Package className="w-5 h-5" />
+            <div className="p-1.5 sm:p-2 bg-brand-accent/30 rounded-lg text-brand-primary shrink-0">
+              <Package className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           {loading ? (
-            <div className="h-8 bg-brand-border/60 rounded animate-pulse w-20" />
+            <div className="h-7 sm:h-8 bg-brand-border/60 rounded animate-pulse w-16 sm:w-20" />
           ) : (
-            <div className="text-2xl font-bold text-brand-primary">
+            <div className="text-xl sm:text-2xl font-bold text-brand-primary">
               {stats?.total_products ?? 0}
             </div>
           )}
-          <p className="text-xs text-brand-muted">Item tercatat di katalog</p>
+          <p className="text-[11px] sm:text-xs text-brand-muted line-clamp-1">Item tercatat di katalog</p>
         </div>
 
-        <div className="bg-surface border border-brand-border rounded-xl p-4 sm:p-5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">
+        <div className="bg-surface border border-brand-border rounded-xl p-3.5 sm:p-5 shadow-sm space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-semibold text-emerald-700 uppercase tracking-wider leading-tight">
               Produk Tersedia
             </span>
-            <div className="p-2 bg-emerald-50 rounded-lg text-emerald-700">
-              <CheckCircle className="w-5 h-5" />
+            <div className="p-1.5 sm:p-2 bg-emerald-50 rounded-lg text-emerald-700 shrink-0">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           {loading ? (
-            <div className="h-8 bg-brand-border/60 rounded animate-pulse w-20" />
+            <div className="h-7 sm:h-8 bg-brand-border/60 rounded animate-pulse w-16 sm:w-20" />
           ) : (
-            <div className="text-2xl font-bold text-emerald-700">
+            <div className="text-xl sm:text-2xl font-bold text-emerald-700">
               {stats?.available_products ?? 0}
             </div>
           )}
-          <p className="text-xs text-brand-muted">Siap dibeli oleh pengguna</p>
+          <p className="text-[11px] sm:text-xs text-brand-muted line-clamp-1">Siap dibeli oleh pengguna</p>
         </div>
 
-        <div className="bg-surface border border-brand-border rounded-xl p-4 sm:p-5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-muted uppercase tracking-wider">
+        <div className="bg-surface border border-brand-border rounded-xl p-3.5 sm:p-5 shadow-sm space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-semibold text-brand-muted uppercase tracking-wider leading-tight">
               Produk Terjual
             </span>
-            <div className="p-2 bg-background rounded-lg text-brand-muted">
-              <ShoppingBag className="w-5 h-5" />
+            <div className="p-1.5 sm:p-2 bg-background rounded-lg text-brand-muted shrink-0">
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           {loading ? (
-            <div className="h-8 bg-brand-border/60 rounded animate-pulse w-20" />
+            <div className="h-7 sm:h-8 bg-brand-border/60 rounded animate-pulse w-16 sm:w-20" />
           ) : (
-            <div className="text-2xl font-bold text-foreground">
+            <div className="text-xl sm:text-2xl font-bold text-foreground">
               {stats?.sold_products ?? 0}
             </div>
           )}
-          <p className="text-xs text-brand-muted">Status laku terjual</p>
+          <p className="text-[11px] sm:text-xs text-brand-muted line-clamp-1">Status laku terjual</p>
         </div>
 
-        <div className="bg-surface border border-brand-border rounded-xl p-4 sm:p-5 shadow-sm space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-brand-secondary uppercase tracking-wider">
+        <div className="bg-surface border border-brand-border rounded-xl p-3.5 sm:p-5 shadow-sm space-y-1.5 sm:space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-semibold text-brand-secondary uppercase tracking-wider leading-tight">
               Total Kategori
             </span>
-            <div className="p-2 bg-brand-accent/30 rounded-lg text-brand-secondary">
-              <Tag className="w-5 h-5" />
+            <div className="p-1.5 sm:p-2 bg-brand-accent/30 rounded-lg text-brand-secondary shrink-0">
+              <Tag className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           {loading ? (
-            <div className="h-8 bg-brand-border/60 rounded animate-pulse w-20" />
+            <div className="h-7 sm:h-8 bg-brand-border/60 rounded animate-pulse w-16 sm:w-20" />
           ) : (
-            <div className="text-2xl font-bold text-brand-primary">
+            <div className="text-xl sm:text-2xl font-bold text-brand-primary">
               {stats?.total_categories ?? 0}
             </div>
           )}
-          <p className="text-xs text-brand-muted">Kategori pakaian aktif</p>
+          <p className="text-[11px] sm:text-xs text-brand-muted line-clamp-1">Kategori pakaian aktif</p>
         </div>
       </div>
 

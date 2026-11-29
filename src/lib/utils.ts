@@ -21,6 +21,19 @@ export function getConditionLabel(condition: ConditionType): string {
   }
 }
 
+export function getShortConditionLabel(condition: ConditionType): string {
+  switch (condition) {
+    case "like_new":
+      return "Like New";
+    case "good":
+      return "Good";
+    case "fair":
+      return "Fair";
+    default:
+      return condition;
+  }
+}
+
 export function getStatusBadge(status: ProductStatus) {
   switch (status) {
     case "available":

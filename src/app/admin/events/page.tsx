@@ -257,29 +257,31 @@ export default function AdminEventsListPage() {
                     </td>
 
                     {/* Actions */}
-                    <td className="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                      <Link
-                        href={`/events/${evt.slug}`}
-                        target="_blank"
-                        className="p-1.5 text-brand-muted hover:text-brand-primary rounded-md transition-colors inline-block"
-                        title="Lihat Halaman Publik"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </Link>
-                      <Link
-                        href={`/admin/events/${evt.id}/edit`}
-                        className="p-1.5 text-brand-muted hover:text-brand-primary rounded-md transition-colors inline-block"
-                        title="Edit Event"
-                      >
-                        <Edit className="w-4 h-4" />
-                      </Link>
-                      <button
-                        onClick={() => setDeleteTarget(evt)}
-                        className="p-1.5 text-red-500 hover:text-red-700 rounded-md transition-colors inline-block"
-                        title="Hapus Event"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1">
+                        <Link
+                          href={`/events/${evt.slug}`}
+                          target="_blank"
+                          className="inline-flex items-center justify-center p-1.5 text-brand-muted hover:text-brand-primary rounded-md transition-colors"
+                          title="Lihat Halaman Publik"
+                        >
+                          <Eye className="w-4 h-4" />
+                        </Link>
+                        <Link
+                          href={`/admin/events/${evt.id}/edit`}
+                          className="inline-flex items-center justify-center p-1.5 text-brand-muted hover:text-brand-primary rounded-md transition-colors"
+                          title="Edit Event"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Link>
+                        <button
+                          onClick={() => setDeleteTarget(evt)}
+                          className="inline-flex items-center justify-center p-1.5 text-red-500 hover:text-red-700 rounded-md transition-colors"
+                          title="Hapus Event"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

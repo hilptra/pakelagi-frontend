@@ -35,6 +35,7 @@ export default function CreateProductPage() {
 
   // Image files to upload
   const [imageFiles, setImageFiles] = useState<{ file: File; preview: string }[]>([]);
+  const [isDraggingImages, setIsDraggingImages] = useState(false);
 
   useEffect(() => {
     async function loadCategories() {
@@ -68,14 +69,31 @@ export default function CreateProductPage() {
     }
   }, [categoryId]);
 
-  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-    const selected = Array.from(e.target.files);
-    const newItems = selected.map((file) => ({
+  const addImageFiles = (files: File[]) => {
+    const validFiles = files.filter((file) =>
+      ["image/jpeg", "image/png", "image/webp"].includes(file.type)
+    );
+    if (validFiles.length === 0) return;
+
+    const newItems = validFiles.map((file) => ({
       file,
       preview: URL.createObjectURL(file),
     }));
     setImageFiles((prev) => [...prev, ...newItems]);
+  };
+
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    addImageFiles(Array.from(e.target.files));
+    e.target.value = "";
+  };
+
+  const handleImageDrop = (e: React.DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingImages(false);
+    if (!e.dataTransfer.files || e.dataTransfer.files.length === 0) return;
+    addImageFiles(Array.from(e.dataTransfer.files));
   };
 
   const handleRemoveImage = (index: number) => {
@@ -418,10 +436,35 @@ export default function CreateProductPage() {
               </div>
             ))}
 
-            <label className="flex flex-col items-center justify-center aspect-square border-2 border-dashed border-brand-border hover:border-brand-primary rounded-lg cursor-pointer bg-background hover:bg-brand-border/50 transition-colors">
-              <Upload className="w-6 h-6 text-brand-muted mb-1" />
-              <span className="text-xs text-brand-muted font-medium text-center px-2">
-                Tambah Foto
+            <label
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsDraggingImages(true);
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsDraggingImages(false);
+              }}
+              onDrop={handleImageDrop}
+              className={`flex flex-col items-center justify-center aspect-square border-2 border-dashed rounded-lg cursor-pointer transition-all ${
+                isDraggingImages
+                  ? "border-brand-primary bg-brand-primary/10 scale-[1.02]"
+                  : "border-brand-border hover:border-brand-primary bg-background hover:bg-brand-border/50"
+              }`}
+            >
+              <Upload
+                className={`w-6 h-6 mb-1 transition-colors ${
+                  isDraggingImages ? "text-brand-primary" : "text-brand-muted"
+                }`}
+              />
+              <span
+                className={`text-xs font-medium text-center px-2 ${
+                  isDraggingImages ? "text-brand-primary" : "text-brand-muted"
+                }`}
+              >
+                {isDraggingImages ? "Lepaskan Foto di Sini" : "Tambah / Seret Foto"}
               </span>
               <input
                 type="file"

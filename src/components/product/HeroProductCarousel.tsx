@@ -3,8 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ArrowRight, Shirt } from "lucide-react";
-import { formatRupiah } from "@/lib/utils";
+import { ArrowRight, Shirt } from "lucide-react";
+import { formatRupiah, getShortConditionLabel } from "@/lib/utils";
 import type { ProductListItem } from "@/types";
 
 interface HeroProductCarouselProps {
@@ -77,40 +77,32 @@ export function HeroProductCarousel({
               No Image
             </div>
           )}
-
-          <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-xs flex items-center justify-center text-foreground shadow-xs">
-            <Heart className="w-4 h-4" />
-          </div>
         </div>
 
         {/* Info Card */}
-        <div className="p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-foreground line-clamp-1">
-              {activeProduct.name}
-            </h3>
-          </div>
+        <div className="p-3 sm:p-4 flex flex-col gap-1.5 sm:gap-2">
+          <h3 className="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 group-hover:text-brand-primary transition-colors">
+            {activeProduct.name}
+          </h3>
 
-          <p className="text-base font-bold text-brand-primary">
+          <p className="text-sm sm:text-base font-bold text-foreground">
             {formatRupiah(activeProduct.price)}
           </p>
 
-          <div className="flex items-center gap-2">
-            <span className="bg-background text-foreground text-xs font-medium px-3 py-1 rounded-full border border-brand-border">
-              {activeProduct.condition === "like_new"
-                ? "Like New"
-                : "Good Condition"}
+          <div className="flex items-center justify-between gap-1.5 pt-0.5">
+            <span className="inline-flex items-center bg-background text-foreground text-[10px] sm:text-[11px] font-medium px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-brand-border whitespace-nowrap truncate">
+              {getShortConditionLabel(activeProduct.condition)}
             </span>
-            <span className="bg-brand-primary text-white text-xs font-bold px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center justify-center bg-brand-primary text-white text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap shrink-0 min-w-6">
               {activeProduct.size_label}
             </span>
           </div>
 
-          <div className="pt-2 border-t border-brand-border flex items-center justify-between text-xs text-brand-muted">
-            <span className="flex items-center gap-1 capitalize">
-              <span>{activeProduct.category?.name || "Pakaian"}</span>
+          <div className="mt-auto pt-2.5 sm:pt-3 border-t border-brand-border flex items-center justify-between text-xs text-brand-muted">
+            <span className="capitalize font-medium text-[11px] truncate">
+              {activeProduct.category?.name || "Pakaian"}
             </span>
-            <ArrowRight className="w-4 h-4 text-brand-primary group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-brand-muted group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
           </div>
         </div>
       </Link>

@@ -240,21 +240,23 @@ export default function CategoriesPage() {
                         {cat.products_count ?? 0}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-right space-x-2">
-                      <button
-                        onClick={() => openEditModal(cat)}
-                        className="p-1.5 text-slate-600 hover:text-brand-primary hover:bg-slate-100 rounded-md transition-colors"
-                        title="Edit Kategori"
-                      >
-                        <Edit3 className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => setDeletingCategory(cat)}
-                        className="p-1.5 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors"
-                        title="Hapus Kategori"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <button
+                          onClick={() => openEditModal(cat)}
+                          className="inline-flex items-center justify-center p-1.5 text-slate-600 hover:text-brand-primary hover:bg-slate-100 rounded-md transition-colors"
+                          title="Edit Kategori"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => setDeletingCategory(cat)}
+                          className="inline-flex items-center justify-center p-1.5 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-md transition-colors"
+                          title="Hapus Kategori"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

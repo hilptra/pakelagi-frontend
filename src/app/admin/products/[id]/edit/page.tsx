@@ -28,6 +28,7 @@ export default function EditProductPage() {
   const [submitting, setSubmitting] = useState(false);
   const [imageActionLoading, setImageActionLoading] = useState<number | null>(null);
   const [uploadingImages, setUploadingImages] = useState(false);
+  const [isDraggingImages, setIsDraggingImages] = useState(false);
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
@@ -93,21 +94,42 @@ export default function EditProductPage() {
 
   const selectedCategory = categories.find((c) => c.id === Number(categoryId));
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files || e.target.files.length === 0 || !productId) return;
-    const files = Array.from(e.target.files);
+  const uploadSelectedFiles = async (files: File[]) => {
+    const validFiles = files.filter((file) =>
+      ["image/jpeg", "image/png", "image/webp"].includes(file.type)
+    );
+    if (validFiles.length === 0 || !productId) {
+      if (files.length > 0) {
+        setErrorMsg("Format foto harus JPG, PNG, atau WEBP.");
+      }
+      return;
+    }
+
     setUploadingImages(true);
     setErrorMsg(null);
 
     try {
-      const updatedImages = await uploadProductImages(productId, files);
+      const updatedImages = await uploadProductImages(productId, validFiles);
       setImages((prev) => [...prev, ...updatedImages]);
     } catch (err: any) {
       setErrorMsg(err.message || "Gagal mengunggah foto.");
     } finally {
       setUploadingImages(false);
-      e.target.value = "";
     }
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    await uploadSelectedFiles(Array.from(e.target.files));
+    e.target.value = "";
+  };
+
+  const handleImageDrop = async (e: React.DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingImages(false);
+    if (uploadingImages || !e.dataTransfer.files || e.dataTransfer.files.length === 0) return;
+    await uploadSelectedFiles(Array.from(e.dataTransfer.files));
   };
 
   const handleSetPrimary = async (imageId: number) => {
@@ -485,10 +507,35 @@ export default function EditProductPage() {
               </div>
             ))}
 
-            <label className="flex flex-col items-center justify-center aspect-square border-2 border-dashed border-brand-border hover:border-brand-primary rounded-lg cursor-pointer bg-background hover:bg-brand-border/50 transition-colors">
-              <Upload className="w-6 h-6 text-brand-muted mb-1" />
-              <span className="text-xs text-brand-muted font-medium text-center px-2">
-                Tambah Foto
+            <label
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!uploadingImages) setIsDraggingImages(true);
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsDraggingImages(false);
+              }}
+              onDrop={handleImageDrop}
+              className={`flex flex-col items-center justify-center aspect-square border-2 border-dashed rounded-lg cursor-pointer transition-all ${
+                isDraggingImages
+                  ? "border-brand-primary bg-brand-primary/10 scale-[1.02]"
+                  : "border-brand-border hover:border-brand-primary bg-background hover:bg-brand-border/50"
+              }`}
+            >
+              <Upload
+                className={`w-6 h-6 mb-1 transition-colors ${
+                  isDraggingImages ? "text-brand-primary" : "text-brand-muted"
+                }`}
+              />
+              <span
+                className={`text-xs font-medium text-center px-2 ${
+                  isDraggingImages ? "text-brand-primary" : "text-brand-muted"
+                }`}
+              >
+                {isDraggingImages ? "Lepaskan Foto di Sini" : "Tambah / Seret Foto"}
               </span>
               <input
                 type="file"
