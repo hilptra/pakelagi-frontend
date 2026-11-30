@@ -15,12 +15,12 @@
 
 .dark {
   --background: #11161C;
-  --foreground: #F3F4F6;
+  --foreground: #f0f0f0;
   --surface: #1A2129;
   --primary: #4A7BA6;
   --secondary: #8FAE8F;
   --accent: #3A3426;
-  --text-muted: #9CA3AF;
+  --text-muted: #efefef;
   --border: #2A333D;
   --success: #6E9B6E;
   --primary-hover: #6B9BC3;
@@ -30,7 +30,7 @@
   --background: #F8F7F4;
   --foreground: #1F2937;
   --surface: #FFFFFF;
-  --primary: #1E3447;
+  --primary: rgb(11, 53, 89);
   --primary-hover: #162735;
   --secondary: #6B7F6B;
   --accent: #E7DCC8;
